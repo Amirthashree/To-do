@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HarshaToDo — Simple To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page active">
+    <div class="card login-card">
+      <div class="logo">🚀</div>
+      <h1>Welcome</h1>
+      <p class="muted">Sign in to manage your tasks</p>
+      <form id="login-form">
+        <label>
+          Username
+          <input type="text" id="username" placeholder="e.g., Harsha" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </label>
+        <button type="submit" class="btn primary">Continue</button>
+      </form>
+      <p class="muted-small">This is a local demo — no server.</p>
+    </div>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="home-page" class="page">
+    <header class="topbar">
+      <div class="greeting">
+        <h2 id="greeting-text">Hello</h2>
+        <p id="sub-greeting" class="muted">Let's finish some tasks ✨</p>
+      </div>
+
+      <div class="user-area">
+        <div id="avatar" class="avatar">H</div>
+        <div id="profile-popup" class="popup hidden">
+          <div class="popup-row">
+            <div class="big-avatar" id="big-avatar">H</div>
+            <div>
+              <div id="popup-username">Harsha</div>
+              <div id="popup-email" class="muted-small">harsha@example.com</div>
+            </div>
+          </div>
+          <button id="logout-btn" class="btn danger">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="mascot">
+        <!-- simple mascot svg -->
+        <div class="mascot-inner">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <g>
+              <circle cx="60" cy="60" r="55" fill="#DDEFF6"/>
+              <ellipse cx="60" cy="75" rx="30" ry="10" fill="#BEE0F2"/>
+              <circle cx="45" cy="50" r="8" fill="#fff"/>
+              <circle cx="75" cy="50" r="8" fill="#fff"/>
+              <circle cx="45" cy="50" r="3" fill="#333"/>
+              <circle cx="75" cy="50" r="3" fill="#333"/>
+              <path d="M45 65 Q60 78 75 65" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div class="mascot-text">Hi <span id="mascot-name">Harsha</span> — let’s get things done!</div>
+        </div>
+      </section>
+
+      <section class="task-input">
+        <form id="task-form" class="flex">
+          <input id="task-title" placeholder="Add a new task..." required />
+          <input id="task-due" type="date" />
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="controls">
+        <div class="tabs">
+          <button class="tab active" data-view="all">All</button>
+          <button class="tab" data-view="pending">Pending</button>
+          <button class="tab" data-view="completed">Completed</button>
+        </div>
+
+        <div class="search">
+          <input id="search-input" placeholder="Search tasks..." />
+        </div>
+      </section>
+
+      <section id="tasks-list" class="tasks-list">
+        <!-- tasks will render here -->
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-nav="home">🏠<span>Home</span></button>
+      <button class="nav-btn" data-nav="search">🔍<span>Search</span></button>
+      <button class="nav-btn" data-nav="settings">⚙️<span>Settings</span></button>
+    </nav>
+
+    <!-- SETTINGS PANEL (hidden and shown when nav -> settings) -->
+    <div id="settings-panel" class="panel hidden">
+      <h3>Settings</h3>
+      <div class="setting-row">
+        <label>Notifications</label>
+        <label class="switch">
+          <input id="notify-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="muted-small">If you enable notifications your browser will ask permission.</div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
